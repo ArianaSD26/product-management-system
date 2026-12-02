@@ -30,10 +30,12 @@ export default function Home() {
 
                 <table>
                     <thead>
-                        <th>Brand</th>
-                        <th>Model</th>
-                        <th>Price</th>
-                        <th>Description</th>
+                        <tr>
+                            <th>Brand</th>
+                            <th>Model</th>
+                            <th>Price</th>
+                            <th>Description</th>
+                        </tr>
                     </thead>
                     <tbody>
                         {products.map((product) => (
