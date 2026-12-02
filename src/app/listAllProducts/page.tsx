@@ -1,0 +1,57 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+export default function Home() {
+    const [products, setProducts] = useState<any[]>([]);
+    
+    const getProducts = async () => {
+        const res = await fetch("/api/getAll");
+        setProducts(await res.json());
+    };
+
+    useEffect(() => {
+        getProducts();
+    }, []);
+
+    const deleteProduct = async (id: string) => {
+        await fetch(`/api/deleteProduct?id=${id}`, {
+            method: "DELETE",
+        });
+
+        getProducts();
+    };
+
+    return (
+        <section className="page">
+            <h1>Product Management System</h1>
+            <div className="card">
+                <h2>Product List</h2>
+
+                <table>
+                    <thead>
+                        <th>Brand</th>
+                        <th>Model</th>
+                        <th>Price</th>
+                        <th>Description</th>
+                    </thead>
+                    <tbody>
+                        {products.map((product) => (
+                            <tr key={product.id}>
+                                <td>{product.brand}</td>
+                                <td>{product.model}</td>
+                                <td>€{product.price}</td>
+                                <td>{product.description}</td>
+                                <td>
+                                    <button onClick={() => deleteProduct(product.id)}>
+                                        Delete
+                                    </button>
+                                </td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    );
+}
