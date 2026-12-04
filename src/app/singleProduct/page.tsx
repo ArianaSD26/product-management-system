@@ -29,9 +29,10 @@ export default function Home() {
 
     return (
         <section className="page">
-            <h1>Product Management System</h1>
+            <p className="eyebrow"></p>
+            <h1>- {product.model} -</h1>
+            <p className="description"></p>
             <div className="card">
-                <h2>{product.model}</h2>
                 <p>Brand: {product.brand} </p>
                 <p>Price: €{product.price} </p>
                 <p>Description: {product.description}</p>
