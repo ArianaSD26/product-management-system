@@ -54,7 +54,7 @@ export default function productsList() {
                                         <Link href={`/singleProduct?id=${product.id}`} className="action">
                                             View
                                         </Link>
-                                        <Link href={`/updateProduct?id=${product.id}`} className="action">
+                                        <Link href={`/product?id=${product.id}`} className="action">
                                             Update
                                         </Link>
                                         <button onClick={() => deleteProduct(product.id)} className="action">

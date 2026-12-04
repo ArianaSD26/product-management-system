@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 
-export default function Home() {
+export default function product() {
 
     const searchParams = useSearchParams();
     const id = searchParams.get("id");
@@ -46,36 +46,38 @@ export default function Home() {
 
     return (
         <section className="page">
-            <h1></h1>
+            <p className="eyebrow"></p>
+            <h1>Update {model}</h1>
+            <p className="description"></p>
 
             <div className="card">
-                <h2>Update {model}</h2>
+                <form>
+                    <input
+                        placeholder="Brand"
+                        value={brand}
+                        onChange={(e) => setBrand(e.target.value)}
+                    />
 
-                <input
-                    placeholder="Brand"
-                    value={brand}
-                    onChange={(e) => setBrand(e.target.value)}
-                />
+                    <input
+                        placeholder="Model"
+                        value={model}
+                        onChange={(e) => setModel(e.target.value)}
+                    />
 
-                <input
-                    placeholder="Model"
-                    value={model}
-                    onChange={(e) => setModel(e.target.value)}
-                />
+                    <input
+                        placeholder="Price"
+                        value={price}
+                        onChange={(e) => setPrice(e.target.value)}
+                    />
 
-                <input
-                    placeholder="Price"
-                    value={price}
-                    onChange={(e) => setPrice(e.target.value)}
-                />
+                    <input
+                        placeholder="Description"
+                        value={description}
+                        onChange={(e) => setDescription(e.target.value)}
+                    />
 
-                <input
-                    placeholder="Description"
-                    value={description}
-                    onChange={(e) => setDescription(e.target.value)}
-                />
-
-                <button onClick={updateProduct}>Update Product</button>
+                    <button onClick={updateProduct}>Update Product</button>
+                </form>
             </div>
         </section>
     );
