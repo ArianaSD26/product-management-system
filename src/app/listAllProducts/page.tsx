@@ -26,7 +26,11 @@ export default function Home() {
             <h1>Product Management System</h1>
             <div className="card">
                 <h2>Product List</h2>
-
+                <button>
+                    <Link href={`/addProduct`}>
+                        Add New Product
+                    </Link>
+                </button>
                 <table>
                     <thead>
                         <tr>
