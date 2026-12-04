@@ -27,7 +27,7 @@ export default function Home() {
             <h1>Add Product</h1>
 
             <div className="card">
-                <h2>Send this to the db!</h2>
+                <h2>Add Product</h2>
 
                 <input
                     placeholder="Brand"

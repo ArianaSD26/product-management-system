@@ -43,9 +43,17 @@ export default function Home() {
                                 <td>
                                     <Link href={`/singleProduct?id=${product.id}`}>
                                         {product.model}
-                                    </Link></td>
+                                    </Link>
+                                </td>
                                 <td>€{product.price}</td>
                                 <td>{product.description}</td>
+                                <td>
+                                    <button>
+                                        <Link href={`/updateProduct?id=${product.id}`}>
+                                            Update
+                                    </Link>
+                                    </button>
+                                </td>
                                 <td>
                                     <button onClick={() => deleteProduct(product.id)}>
                                         Delete
