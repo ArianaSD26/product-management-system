@@ -30,26 +30,27 @@ export default function Home() {
 
     return (
         <section className="page">
-            <p className="eyebrow"></p>
             <h1>- {product.model} -</h1>
-            <p className="description"></p>
-            <div className="card product-container">
-                <div className="image-container">
-                    <Image
-                        src={product.url}
-                        alt={product.model}
-                        width={300}
-                        height={300}
-                        className="productImage"
-                    />
-                </div>
 
-                <div className="productInfo">
-                    <h2>{product.model}</h2>
-                    <p>Brand: {product.brand}</p>
-                    <p><strong>€{product.price}</strong></p>
-                    <h4>Description</h4>
-                    <p>{product.description}</p>
+            <div className="card">
+                <div className="product-container">
+                    <div className="image-container">
+                        <Image
+                            src={product.url}
+                            alt={product.model}
+                            width={300}
+                            height={250}
+                            className="productImage"
+                        />
+                    </div>
+
+                    <div className="productInfo">
+                        <h2>{product.model}</h2>
+                        <p>Brand: {product.brand}</p>
+                        <p className="price">€{product.price}</p>
+                        <h4>Description</h4>
+                        <p>{product.description}</p>
+                    </div>
                 </div>
             </div>
         </section>

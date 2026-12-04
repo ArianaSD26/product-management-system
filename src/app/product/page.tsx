@@ -55,9 +55,7 @@ export default function product() {
 
     return (
         <section className="page">
-            <p className="eyebrow"></p>
             <h1>- Update {model} -</h1>
-            <p className="description"></p>
 
             <div className="card">
                 <form>

@@ -32,9 +32,7 @@ export default function addProduct() {
 
     return (
         <section className="page">
-            <p className="eyebrow"></p>
             <h1>- Add a Product -</h1>
-            <p className="description"></p>
 
             <div className="card">
                 <form>
@@ -63,7 +61,7 @@ export default function addProduct() {
                         onChange={(e) => setUrl(e.target.value)}
                     />
 
-                    <button type="button" onClick={saveData} className="addButton">
+                    <button type="button" onClick={saveData} className="addProduct">
                         Add Product
                     </button>
                 </form>

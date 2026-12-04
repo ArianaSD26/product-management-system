@@ -7,12 +7,12 @@ export default async function Home() {
 
   return (
     <section className="page">
-      <p className="eyebrow"></p>
       <h1>{text.heading1}</h1>
-      <p className="description"></p>
+
       <div className="card">
         <h2>{text.heading2}</h2>
         <p>{text.introduction}</p>
+
         <div className="homeCard">
           <div>
             <Link href={`/productsList`} className="link">
@@ -25,6 +25,7 @@ export default async function Home() {
             <Image src="https://inventory1.b-cdn.net/homeImage1.jpg" alt="Laptop" width={150} height={100} className="homeImage"></Image>
           </div>
         </div>
+
         <div className="homeCard">
           <div>
             <Link href={`/addProduct`} className="link">
@@ -38,7 +39,6 @@ export default async function Home() {
           </div>
         </div>
       </div>
-      <div style={{ height: "20px" }} />
     </section>
   );
 }

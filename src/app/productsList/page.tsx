@@ -30,9 +30,7 @@ export default function productsList() {
 
     return (
         <section className="page">
-            <p className="eyebrow"></p>
             <h1>- Products List -</h1>
-            <p className="description"></p>
             
             <div className="card">
                 <Link href={`/addProduct`} className="addProduct">
@@ -58,7 +56,7 @@ export default function productsList() {
                                     <td>{product.model}</td>
                                     <td>€{product.price}</td>
                                     <td>{product.description}</td>
-                                    <td><Image src={product.url} alt={product.model} width={175} height={125} className="img"></Image></td>
+                                    <td><Image src={product.url} alt={product.model} width={175} height={125} className="listImage"></Image></td>
                                     <td>
                                         <Link href={`/singleProduct?id=${product.id}`} className="action">
                                             View
