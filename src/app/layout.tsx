@@ -30,14 +30,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               Home
             </Link>
 
-            <Link href="/productsList">
-              <span>⌕</span>
-              Products
+            <Link href="/addProduct">
+              <span>+</span>
+              Add Product
             </Link>
 
-            <Link href="/profile">
+            <Link href="/productsList">
               <span>○</span>
-              Profile
+              Products
             </Link>
           </nav>
       </body>

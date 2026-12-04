@@ -1,26 +1,28 @@
-
 import Link from "next/link";
+import { getHomeText } from "@/lib/homeCache";
 
-export default function Home() {
+export default async function Home() {
+  const text = await getHomeText();
+
   return (
     <section className="page">
       <p className="eyebrow"></p>
-      <h1>- Home -</h1>
+      <h1>{text.heading1}</h1>
       <p className="description"></p>
       <div className="card">
-        <h2>Welcome to INVENTORY</h2>
-        <p>INVENTORY is a product management system where you can add, view, update and delete products through a simple and user-friendly interface.</p>
+        <h2>{text.heading2}</h2>
+        <p>{text.introduction}</p>
         <div className="homeCard">
           <Link href={`/productsList`} className="link">
-            <h3>View Product List</h3>
+            <h3>{text.viewLink}</h3>
           </Link>
-          <p>Browse and manage available products</p>
+          <p>{text.viewParagraph}</p>
         </div>
         <div className="homeCard">
           <Link href={`/addProduct`} className="link">
-            <h3>Add Product</h3>
+            <h3>{text.addLink}</h3>
           </Link>
-          <p>Add a new product to your inventory</p>
+          <p>{text.addParagraph}</p>
         </div>
       </div>
       <div style={{ height: "20px" }} />
