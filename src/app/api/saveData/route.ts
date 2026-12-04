@@ -11,10 +11,11 @@ export async function GET(request: NextRequest) {
         const model = searchParams.get("model");
         const price = searchParams.get("price");
         const description = searchParams.get("description");
+        const url = searchParams.get("url");
 
         if(!brand || !model || !description || price === null || price.trim() === "") {
             return NextResponse.json(
-                { error: "ID is required" },
+                { error: "All fields required" },
                 { status: 400 }
             )
         }
@@ -23,7 +24,8 @@ export async function GET(request: NextRequest) {
             brand,
             model,
             price,
-            description
+            description,
+            url
         });
 
         return NextResponse.json(product, { status: 201 });

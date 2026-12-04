@@ -12,6 +12,7 @@ export default function product() {
     const [model, setModel] = useState("");
     const [price, setPrice] = useState("");
     const [description, setDescription] = useState("");
+    const [url, setUrl] = useState("");
 
     const getProduct = async () => {
         const res = await fetch(`/api/getOne?id=${id}`);
@@ -21,6 +22,7 @@ export default function product() {
         setModel(data.model);
         setPrice(data.price);
         setDescription(data.description);
+        setUrl(data.url);
     };
 
      useEffect(() => {
@@ -37,11 +39,18 @@ export default function product() {
             model: model,
             price: price,
             description: description,
+            url: url,
         })
 
-        await fetch(`/api/updateProduct?${params}`, {
+        const res = await fetch(`/api/updateProduct?${params}`, {
             method: "PATCH",
         })
+
+        if (res.ok) {
+            window.location.reload();
+        } else {
+            alert("Failed to add product.");
+        }
     }
 
     return (
@@ -76,7 +85,15 @@ export default function product() {
                         onChange={(e) => setDescription(e.target.value)}
                     />
 
-                    <button onClick={updateProduct}>Update Product</button>
+                    <input
+                        placeholder="URL"
+                        value={url}
+                        onChange={(e) => setUrl(e.target.value)}
+                    />
+
+                    <button type="button" onClick={updateProduct} className="updateButton">
+                        Update Product
+                    </button>
                 </form>
             </div>
         </section>

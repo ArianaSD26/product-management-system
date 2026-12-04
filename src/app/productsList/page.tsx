@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 export default function productsList() {
     const [products, setProducts] = useState<any[]>([]);
@@ -16,9 +17,15 @@ export default function productsList() {
     }, []);
 
     const deleteProduct = async (id: string) => {
-        await fetch(`/api/deleteProduct?id=${id}`, {
+        const res = await fetch(`/api/deleteProduct?id=${id}`, {
             method: "DELETE",
         });
+
+        if (res.ok) {
+            window.location.reload();
+        } else {
+            alert("Failed to delete product.");
+        }
     };
 
     return (
@@ -41,6 +48,7 @@ export default function productsList() {
                             <th>Price</th>
                             <th>Description</th>
                             <th></th>
+                            <th></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -50,6 +58,7 @@ export default function productsList() {
                                     <td>{product.model}</td>
                                     <td>€{product.price}</td>
                                     <td>{product.description}</td>
+                                    <td><Image src={product.url} alt={product.model} width={175} height={125} className="img"></Image></td>
                                     <td>
                                         <Link href={`/singleProduct?id=${product.id}`} className="action">
                                             View

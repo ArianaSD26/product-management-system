@@ -124,11 +124,23 @@ h1 {
 .homeCard {
   margin-top: 20px;
   padding: 20px;
-  padding-top: 0;
   background: white;
   border: 1px solid #e8e8e8;
   border-radius: 20px;
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.homeCard h3 {
+  margin: 0 0 8px;
+}
+
+.homeImage {
+  margin-left: auto;
+  border-radius: 10px;
 }
 
 .link {
@@ -138,6 +150,54 @@ h1 {
 
 .link:hover {
   color: #666;
+}
+
+.img {
+  margin: 5px;
+  border-radius: 5px;
+}
+
+.product-container {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.image-container {
+  flex: 1;
+  min-width: 0;
+}
+
+.productImage {
+  display: block;
+  width: 100%;
+  height: 250px;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.productInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.productInfo h3 {
+  font-size: 24px;
+  margin: 15px 0;
+}
+
+.productInfo h4 {
+  margin: 15px 0 8px;
+}
+
+.productInfo p {
+  line-height: 1.5;
+  color: black;
+}
+
+.productInfo hr {
+  border: none;
+  border-top: 1px solid #e8e8e8;
 }
 
 .searchInput {
@@ -175,7 +235,15 @@ h1 {
 }
 
 .addProduct:hover {
-  background-color: #333333;
+  background-color: #6b6b6b;
+}
+
+.addButton:active {
+    background-color: #999;
+}
+
+.updateButton:active {
+    background-color: #999;
 }
 
 .table-container {

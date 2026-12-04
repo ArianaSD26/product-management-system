@@ -8,18 +8,26 @@ export default function addProduct() {
     const [model, setModel] = useState("");
     const [price, setPrice] = useState("");
     const [description, setDescription] = useState("");
+    const [url, setUrl] = useState("");
 
     async function saveData() {
-    const params = new URLSearchParams({
-    brand: brand,
-    model: model,
-    price: price,
-    description: description
-    });
+        const params = new URLSearchParams({
+            brand: brand,
+            model: model,
+            price: price,
+            description: description,
+            url: url
+        });
 
-    await fetch(`/api/saveData?${params}`, {
-    method: "GET",
-    });
+        const res = await fetch(`/api/saveData?${params}`, {
+            method: "GET",
+        });
+
+        if (res.ok) {
+            window.location.reload();
+        } else {
+            alert("Failed to add product.");
+        }
     }
 
     return (
@@ -50,7 +58,14 @@ export default function addProduct() {
                         onChange={(e) => setDescription(e.target.value)}
                     />
 
-                    <button onClick={saveData}>Add Product</button>
+                    <input
+                        placeholder="URL"
+                        onChange={(e) => setUrl(e.target.value)}
+                    />
+
+                    <button type="button" onClick={saveData} className="addButton">
+                        Add Product
+                    </button>
                 </form>
             </div>
         </section>
