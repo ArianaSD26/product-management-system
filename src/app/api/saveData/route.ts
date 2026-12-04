@@ -12,6 +12,13 @@ export async function GET(request: NextRequest) {
         const price = searchParams.get("price");
         const description = searchParams.get("description");
 
+        if(!brand || !model || !description || price === null || price.trim() === "") {
+            return NextResponse.json(
+                { error: "ID is required" },
+                { status: 400 }
+            )
+        }
+
         const product = await db.collection("products").create({
             brand,
             model,
