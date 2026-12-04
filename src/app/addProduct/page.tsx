@@ -24,10 +24,10 @@ export default function Home() {
 
     return (
         <section className="page">
-            <h1>Product Management System</h1>
+            <h1>Add Product</h1>
 
             <div className="card">
-                <h2>Add Product</h2>
+                <h2>Send this to the db!</h2>
 
                 <input
                     placeholder="Brand"
@@ -49,7 +49,7 @@ export default function Home() {
                     onChange={(e) => setDescription(e.target.value)}
                 />
 
-                <button onClick={saveData}>Add</button>
+                <button onClick={saveData}>Add Product</button>
             </div>
         </section>
     );

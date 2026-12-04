@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 export default function Home() {
     const [products, setProducts] = useState<any[]>([]);
@@ -18,8 +19,6 @@ export default function Home() {
         await fetch(`/api/deleteProduct?id=${id}`, {
             method: "DELETE",
         });
-
-        getProducts();
     };
 
     return (
@@ -41,7 +40,10 @@ export default function Home() {
                         {products.map((product) => (
                             <tr key={product.id}>
                                 <td>{product.brand}</td>
-                                <td>{product.model}</td>
+                                <td>
+                                    <Link href={`/singleProduct?id=${product.id}`}>
+                                        {product.model}
+                                    </Link></td>
                                 <td>€{product.price}</td>
                                 <td>{product.description}</td>
                                 <td>
