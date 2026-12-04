@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-export default function Home() {
+export default function addProduct() {
 
     const [brand, setBrand] = useState("");
     const [model, setModel] = useState("");
@@ -24,32 +24,34 @@ export default function Home() {
 
     return (
         <section className="page">
-            <h1>Add Product</h1>
+            <p className="eyebrow"></p>
+            <h1>- Add a Product -</h1>
+            <p className="description"></p>
 
             <div className="card">
-                <h2>Add Product</h2>
+                <form>
+                    <input
+                        placeholder="Brand"
+                        onChange={(e) => setBrand(e.target.value)}
+                    />
 
-                <input
-                    placeholder="Brand"
-                    onChange={(e) => setBrand(e.target.value)}
-                />
+                    <input
+                        placeholder="Model"
+                        onChange={(e) => setModel(e.target.value)}
+                    />
 
-                <input
-                    placeholder="Model"
-                    onChange={(e) => setModel(e.target.value)}
-                />
+                    <input
+                        placeholder="Price"
+                        onChange={(e) => setPrice(e.target.value)}
+                    />
 
-                <input
-                    placeholder="Price"
-                    onChange={(e) => setPrice(e.target.value)}
-                />
+                    <input
+                        placeholder="Description"
+                        onChange={(e) => setDescription(e.target.value)}
+                    />
 
-                <input
-                    placeholder="Description"
-                    onChange={(e) => setDescription(e.target.value)}
-                />
-
-                <button onClick={saveData}>Add Product</button>
+                    <button onClick={saveData}>Add Product</button>
+                </form>
             </div>
         </section>
     );

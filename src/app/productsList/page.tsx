@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 
-export default function Home() {
+export default function productsList() {
     const [products, setProducts] = useState<any[]>([]);
     
     const getProducts = async () => {
@@ -25,8 +25,8 @@ export default function Home() {
         <section className="page">
             <p className="eyebrow"></p>
             <h1>- Products List -</h1>
-            <p className="description">
-            </p>
+            <p className="description"></p>
+            
             <div className="card">
                 <Link href={`/addProduct`} className="addProduct">
                     Add New Product

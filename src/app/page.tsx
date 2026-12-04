@@ -6,8 +6,7 @@ export default function Home() {
     <section className="page">
       <p className="eyebrow"></p>
       <h1>- Home -</h1>
-      <p className="description">
-      </p>
+      <p className="description"></p>
       <div className="card">
         <h2>Welcome to INVENTORY</h2>
         <p>INVENTORY is a product management system where you can add, view, update and delete products through a simple and user-friendly interface.</p>
